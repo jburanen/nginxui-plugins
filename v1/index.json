@@ -3,7 +3,8 @@
   "name": {
     "en": "jburanen's Nginx UI plugins"
   },
-  "updated_at": "2026-11-29T05:27:36Z",
+  "icon": "https://jburanen.github.io/nginxui-plugins/plugins/access-gate/icon.png",
+  "updated_at": "2026-11-29T05:33:35Z",
   "plugins": [
     {
       "id": "io.github.jburanen.access-gate",
@@ -54,7 +55,8 @@
       ],
       "capabilities": [],
       "license": "MIT",
-      "trust": "community"
+      "trust": "community",
+      "icon_url": "https://jburanen.github.io/nginxui-plugins/plugins/access-gate/icon.png"
     }
   ]
 }
