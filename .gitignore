@@ -1,0 +1,6 @@
+# Claude Code memory and local settings (kept out of git)
+CLAUDE.md
+CLAUDE.local.md
+**/CLAUDE.md
+**/CLAUDE.local.md
+.claude/

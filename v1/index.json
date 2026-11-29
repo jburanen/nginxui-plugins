@@ -4,11 +4,41 @@
     "en": "jburanen's Nginx UI plugins"
   },
   "icon": "https://jburanen.github.io/nginxui-plugins/plugins/access-gate/icon.png",
-  "updated_at": "2026-11-29T05:33:35Z",
+  "updated_at": "2026-11-29T05:36:39Z",
   "plugins": [
     {
       "id": "io.github.jburanen.access-gate",
       "releases": [
+        {
+          "version": "0.1.3",
+          "released_at": "2026-11-29T05:36:39Z",
+          "api_version": 1,
+          "platforms": [
+            "any"
+          ],
+          "downloads": {
+            "any": {
+              "url": "https://github.com/jburanen/nginxui-plugins/releases/download/access-gate-v0.1.3/io.github.jburanen.access-gate-0.1.3.tar.gz",
+              "sha256": "fe3ad44e637bad34e466fd70b33cc3293587dedf802d6f4d736697a27269a443"
+            }
+          },
+          "release_notes_url": "https://github.com/jburanen/nginxui-plugins/releases/tag/access-gate-v0.1.3",
+          "notes": "- The plugin now has an icon, shown in the marketplace and on the Plugins page.",
+          "signer": "A8A74FC71078A862",
+          "manifest": {
+            "id": "io.github.jburanen.access-gate",
+            "name": "Access Gate",
+            "version": "0.1.3",
+            "description": "Let internal networks in without a password and send everyone else to an htpasswd login, applied to sites on every cluster node from one page.",
+            "api_version": 1,
+            "permissions": [
+              "core_api"
+            ],
+            "permission_reasons": {
+              "core_api": "Reads and saves site files, the access snippet and the htpasswd file through the Nginx UI API (which validates, tests and reloads nginx), on this server and on cluster nodes."
+            }
+          }
+        },
         {
           "version": "0.1.2",
           "released_at": "2026-11-29T05:27:36Z",
