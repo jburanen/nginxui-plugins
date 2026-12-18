@@ -23,21 +23,36 @@ server blocks.
 
 ## Using it
 
-The plugin adds an **Access Gate** item to the sidebar.
+The plugin adds an **Access Gate** item to the sidebar. It opens on the Sites
+tab.
 
-1. **Who gets in**: edit the networks, the login prompt title and the password
+1. **Sites**: one row per site, with a column for each way access can be
+   limited:
+   - **Access list**: the Nginx UI access list the site's server blocks use
+     (shown by name), **Public** for none, **Manual rules** for `allow`/`deny`
+     lines written in the site file, or **Mixed** when server blocks differ.
+     **Some locations** means the server is public but one or more locations
+     use a list.
+   - **Basic auth**: `auth_basic` written in the site (**Inline**) or in a file
+     the site includes (shown by file name). **None** when there is neither.
+   - **Access Gate**: whether the site includes this plugin's snippet:
+     - **Protected**: every server block includes the snippet.
+     - **Off**: no server block includes it.
+     - **Partial**: some server blocks include it, others don't.
+     - **Own rules**: the site already has its own `allow`, `deny` or
+       `auth_basic` lines. The plugin leaves these sites alone.
+
+   When the ticked servers disagree, a column shows one tag per value, named
+   after its servers. Hover a tag for details, such as each server block or the
+   file holding `auth_basic`. **Show** narrows the list to unrestricted sites,
+   or to the sites using one method.
+
+   Tick sites, then press **Protect selected** or **Unprotect selected**. These
+   change only the Access Gate column. **Preview** shows the exact lines that
+   will change.
+2. **Access rule**: edit the networks, the login prompt title and the password
    file path. Press **Save rule to N servers** to write the snippet to every
    ticked server. The tags show whether each server's copy is up to date.
-2. **Sites**: each row shows the site's state on each server:
-   - **Protected**: every server block includes the snippet.
-   - **Open**: no server block includes it.
-   - **Partial**: some server blocks include it, others don't.
-   - **Own rules**: the site already has its own `allow`, `deny` or
-     `auth_basic` lines. The plugin leaves these sites alone.
-
-   Hover a tag to see each server block. Tick sites, then press **Protect
-   selected** or **Unprotect selected**. **Preview** shows the exact lines that
-   will change.
 3. **Users**: manages the htpasswd file named on the Access rule tab, on every
    ticked server.
    - **Add user** and **Set password** write one SHA-512 (`$6$`) hash to all
@@ -82,6 +97,11 @@ back if the test fails. It also keeps the usual config history.
 - Site: `GET /api/sites/:name`, then `POST /api/sites/:name`. The site's
   description, DNS links, namespace and sync targets are sent back unchanged,
   because SaveSite overwrites those fields with whatever the request carries.
+- Sites overview: read only. Access lists are found the way Nginx UI finds
+  them (`include nginx-ui/access/<slug>.conf;`), and their names come from
+  `GET /api/access_lists`. Each file a site includes is read once with
+  `GET /api/config` and checked for `auth_basic`; wildcard includes and files
+  that can't be read are skipped.
 - Cluster nodes: each request carries `X-Node-ID`, which Nginx UI proxies to
   that node, the same way its own upgrade page does. If a site already syncs to
   other nodes, Nginx UI's own sync also runs. The plugin then finds the include
