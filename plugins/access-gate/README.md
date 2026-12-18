@@ -42,9 +42,16 @@ tab.
      - **Own rules**: the site already has its own `allow`, `deny` or
        `auth_basic` lines. The plugin leaves these sites alone.
 
+   A site name followed by **- Public/Unprotected** is open to anyone who can
+   reach it: it is enabled, a server block listens beyond loopback (or has no
+   `listen` line, so `*:80`), and none of the three methods applies. When that
+   holds on only some ticked servers, they are named. Disabled sites and sites
+   in maintenance are not marked. A firewall in front of nginx is not taken into
+   account.
+
    When the ticked servers disagree, a column shows one tag per value, named
    after its servers. Hover a tag for details, such as each server block or the
-   file holding `auth_basic`. **Show** narrows the list to unrestricted sites,
+   file holding `auth_basic`. **Show** narrows the list to public, unprotected sites,
    or to the sites using one method.
 
    Tick sites, then press **Protect selected** or **Unprotect selected**. These

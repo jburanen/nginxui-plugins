@@ -4,11 +4,41 @@
     "en": "jburanen's Nginx UI plugins"
   },
   "icon": "https://jburanen.github.io/nginxui-plugins/plugins/access-gate/icon.png",
-  "updated_at": "2026-12-18T14:18:00Z",
+  "updated_at": "2026-12-18T14:30:35Z",
   "plugins": [
     {
       "id": "io.github.jburanen.access-gate",
       "releases": [
+        {
+          "version": "0.2.1",
+          "released_at": "2026-12-18T14:30:35Z",
+          "api_version": 1,
+          "platforms": [
+            "any"
+          ],
+          "downloads": {
+            "any": {
+              "url": "https://github.com/jburanen/nginxui-plugins/releases/download/access-gate-v0.2.1/io.github.jburanen.access-gate-0.2.1.tar.gz",
+              "sha256": "4e35c83f5416d7aab74991f6343a563ee47d6e24f85b7d5ca1686802dea960aa"
+            }
+          },
+          "release_notes_url": "https://github.com/jburanen/nginxui-plugins/releases/tag/access-gate-v0.2.1",
+          "notes": "- Sites open to anyone are marked **- Public/Unprotected** after their name:\n  enabled, listening beyond loopback, and limited by no access list, basic\n  auth or Access Gate rule. When only some servers are affected, they are\n  named.\n- The **Show** filter's \"Unrestricted\" choice is now **Public / unprotected**\n  and lists exactly the marked sites.",
+          "signer": "A8A74FC71078A862",
+          "manifest": {
+            "id": "io.github.jburanen.access-gate",
+            "name": "Access Gate",
+            "version": "0.2.1",
+            "description": "Let internal networks in without a password and send everyone else to an htpasswd login, applied to sites on every cluster node from one page.",
+            "api_version": 1,
+            "permissions": [
+              "core_api"
+            ],
+            "permission_reasons": {
+              "core_api": "Reads and saves site files, the access snippet and the htpasswd file through the Nginx UI API (which validates, tests and reloads nginx), on this server and on cluster nodes."
+            }
+          }
+        },
         {
           "version": "0.2.0",
           "released_at": "2026-12-18T14:18:00Z",
